@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SeatMapper">
+    <select id="selectSoldSeatsByScheduleId" resultType="com.example.entity.Seat">
+        SELECT
+            id,
+            schedule_id AS scheduleId,
+            `row` AS `row`,
+            `col` AS `col`,
+            status
+        FROM seat
+        WHERE schedule_id = #{scheduleId}
+          AND status = 'SOLD'
+    </select>
+
+    <insert id="batchInsert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO seat (schedule_id, `row`, `col`, status)
+        VALUES
+        <foreach collection="list" item="seat" separator=",">
+            (#{seat.scheduleId}, #{seat.row}, #{seat.col}, 'SOLD')
+        </foreach>
+        ON DUPLICATE KEY UPDATE id=id
+    </insert>
+</mapper>

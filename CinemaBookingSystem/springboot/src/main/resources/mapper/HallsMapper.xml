@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HallsMapper">
+    <select id="selectByCinemaAndName" resultType="com.example.entity.Halls">
+        SELECT * FROM `halls`
+        WHERE cinema_id = #{cinemaId}
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        order by id desc
+    </select>
+    
+    <insert id="insert" parameterType="com.example.entity.Halls">
+        insert into `halls` (name,type,cinema_id)
+        values (#{name},#{type},#{cinemaId})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Halls">
+        update `halls` set name = #{name},type = #{type},cinema_id = #{cinemaId}
+        where id = #{id}
+    </update>
+
+</mapper>

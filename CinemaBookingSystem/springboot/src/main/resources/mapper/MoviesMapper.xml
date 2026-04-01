@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.MoviesMapper">
+    <select id="selectAll" resultType="com.example.entity.Movies">
+        select movies.*,
+               area.name as areaName
+        from `movies`
+        left join area on movies.area_id = area.id
+        <where>
+            <if test="name != null"> and movies.name like concat('%' , #{name}, '%')</if>
+            <if test="status != null"> and status = #{status}</if>
+            <if test="areaId != null"> and area_id = #{areaId}</if>
+            <if test="typeId != null"> and type_ids like concat('%' , #{typeId}, '%')</if>
+            <if test="year != null">and start like concat('%' , #{year}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+    
+    <insert id="insert" parameterType="com.example.entity.Movies">
+        insert into `movies` (name,engName,start,time,type_ids,language,content,avatar,employ,area_id,status)
+        values (#{name},#{engName},#{start},#{time},#{typeIds},#{language},#{content},#{avatar},#{employ},#{areaId},#{status})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Movies">
+        update `movies` set name = #{name},engName = #{engName},start = #{start},time = #{time},type_ids = #{typeIds},
+                            language = #{language},content = #{content},avatar = #{avatar},
+                            employ = #{employ},area_id = #{areaId},status = #{status}
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ScheduleMapper">
+    <select id="selectAll" resultType="com.example.entity.Schedule">
+        SELECT schedule.*,
+        movies.name AS moviesName,
+        halls.name AS hallsName,
+        cinema.name AS cinemaName
+        FROM `schedule`
+        LEFT JOIN `movies` ON schedule.movies_id = movies.id
+        LEFT JOIN `halls` ON schedule.halls_id = halls.id
+        LEFT JOIN `cinema` ON schedule.cinema_id = cinema.id
+        <where>
+            schedule.cinema_id = #{cinemaId}
+            <if test="moviesName != null">
+                AND movies.name LIKE CONCAT('%', #{moviesName}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectByMoviesId" resultType="com.example.entity.Schedule">
+        SELECT * FROM schedule WHERE movies_id = #{movieId}
+    </select>
+
+<!--    <select id="selectByCinemaAndName" resultType="com.example.entity.Schedule">-->
+<!--        SELECT * FROM `schedule`-->
+<!--        <where>-->
+<!--            schedule.cinema_id = #{cinemaId}-->
+<!--            <if test="moviesName != null">-->
+<!--                AND movies.name LIKE CONCAT('%', #{moviesName}, '%')-->
+<!--            </if>-->
+<!--        </where>-->
+<!--        order by id desc-->
+<!--    </select>-->
+
+
+    <insert id="insert" parameterType="com.example.entity.Schedule">
+        insert into `schedule` (movies_id,halls_id,start,end,price,cinema_id)
+        values (#{moviesId},#{hallsId},#{start},#{end},#{price},#{cinemaId})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Schedule">
+        update `schedule` set movies_id = #{moviesId},halls_id = #{hallsId},
+                              start = #{start},end = #{end},price = #{price},cinema_id = #{cinemaId}
+        WHERE id = #{id} AND cinema_id = #{cinemaId}
+    </update>
+
+</mapper>

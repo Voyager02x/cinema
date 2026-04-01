@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CinemaMapper">
+    <select id="selectAll" resultType="com.example.entity.Cinema">
+        select * from `cinema`
+        <where>
+            <if test="name != null">name like concat('%' , #{name}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+    
+    <insert id="insert" parameterType="com.example.entity.Cinema">
+        insert into `cinema` (role,name,phone,email,address,leader,code,certificate,status,avatar)
+        values (#{role},#{name},#{phone},#{email},#{address},#{leader},#{code},#{certificate},#{status},#{avatar})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Cinema">
+        update `cinema` set role = #{role},name = #{name},phone = #{phone},email = #{email},address = #{address},
+                            leader = #{leader},code = #{code},certificate = #{certificate},status = #{status},avatar = #{avatar}
+        where id = #{id}
+    </update>
+
+    <update id="updateByCinemaId">
+        UPDATE cinema
+        SET
+            name = #{name},phone = #{phone},email = #{email},address = #{address},
+            leader = #{leader},code = #{code},certificate = #{certificate},status = #{status},avatar = #{avatar}
+        WHERE
+        id = #{cinemaId}
+    </update>
+
+</mapper>
